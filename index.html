@@ -4486,7 +4486,7 @@ window.COURSE_DATA = {
       if (busy) return;
       if (blockFreeze(outEl, codeEl.value, doRun)) return;
       if (!codeEl.value.trim()) { outEl.hidden = false; outEl.innerHTML = '<div class="c-out-head">提示</div><pre>先写点代码。</pre>'; return; }
-      lock(true); setStatus("编译中…", "busy");
+      lock(true); setStatus(window.TinycWeb ? "编译中…" : "首次加载编译器…", "busy");
       var t0 = performance.now();
       try {
         var r = await window.CEngine.run(codeEl.value, feed(stdinEl.value));
@@ -4501,7 +4501,7 @@ window.COURSE_DATA = {
     async function doJudge() {
       if (busy) return;
       if (blockFreeze(casesEl, codeEl.value, doJudge)) return;
-      var tests = q.tests || []; lock(true); setStatus("逐个用例运行…", "busy");
+      var tests = q.tests || []; lock(true); setStatus(window.TinycWeb ? "逐个用例运行…" : "首次加载编译器…", "busy");
       casesEl.hidden = false; casesEl.innerHTML = '<div class="c-out-head">判分中…</div>';
       try {
         var rows = "", pass = 0;
